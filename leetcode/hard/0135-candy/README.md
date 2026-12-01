@@ -48,41 +48,44 @@ The third child gets 1 candy because it satisfies the above two conditions.
 ## Solution
 
 **Language:** C++  
-**Runtime:** 8 ms (beats 28.60%)  
-**Memory:** 71.4 MB (beats 37.49%)  
-**Submitted:** 2026-12-01T05:04:53.809Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 68.4 MB (beats 79.49%)  
+**Submitted:** 2026-12-01T07:10:16.059Z  
 
 ```cpp
 class Solution {
 public:
     int candy(vector<int>& ratings) {
-        vector<int> left(ratings.size(),1);
-        int n=ratings.size();
-        left[0]=1;
-        for(int i =1;i<ratings.size();i++){
-            if(ratings[i]>ratings[i-1]){
-               left[i]= left[i-1]+1;
+        int n= ratings.size();
+        int i =1;
+        int sum =1;
+        
+        while(i<n){
+            if(ratings[i]==ratings[i-1]){
+                sum+=1;
+                i++;
+                continue;
 
             }
-            else{
-                left[i]=1;
+            int peak=1;
+            while(i<n && ratings[i]>ratings[i-1]){
+                peak+=1;
+                sum+=peak;
+                i++;
+
+            }
+            int down =1;
+            while(i<n && ratings[i]<ratings[i-1]){
+                sum+=down;
+                down+=1;
+                
+                i++;
+
+            }
+            if(peak<down){
+                sum+=down-peak;
             }
 
-        }
-        int curr = 1;
-        int sum = 0;
-
-        // Right to left traversal
-        for(int i = n-1; i >= 0; i--) {
-
-            if(i < n-1 && ratings[i] > ratings[i+1]) {
-                curr++;
-            }
-            else {
-                curr = 1;
-            }
-
-            sum += max(curr, left[i]);
         }
         return sum;
     }
