@@ -51,14 +51,16 @@ rotate 2 steps to the right: [3,99,-1,-100]
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0 ms  
-**Memory:** 8.3 MB  
-**Submitted:** 2026-12-27T13:14:06.880Z  
+**Runtime:** 4 ms (beats 60.52%)  
+**Memory:** 263.2 MB (beats 87.22%)  
+**Submitted:** 2026-12-27T13:14:13.529Z  
 
 ```cpp
 class Solution {
 public:
     void rotate(vector<int>& nums, int k) {
+        int n =nums.size();
+        k =k%n;
         reverse(nums.begin(),nums.end());
         reverse(nums.begin(),nums.begin()+k);
         reverse(nums.begin()+k,nums.end());
