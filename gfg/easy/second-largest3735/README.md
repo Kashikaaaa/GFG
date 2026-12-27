@@ -27,28 +27,27 @@ Explanation: The largest element of the array is 10 and the second largest eleme
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0.46 s  
+**Runtime:** 0.25 s  
 **Memory:** N/A  
-**Submitted:** 2026-12-27T10:04:07.798Z  
+**Submitted:** 2026-12-27T10:17:45.255Z  
 
 ```cpp
 class Solution {
   public:
     int getSecondLargest(vector<int> &arr) {
         // code here
-        int n = arr.size();
-        sort(arr.begin(),arr.end());
-        int maxi =arr[n-1];
-        for(int i =n-1;i>=0;i--){
-            if(arr[i]==maxi){
-                continue;
+        int largest =-1;
+        int second=-1;
+        for(int i =0;i<arr.size();i++){
+            if(arr[i]>largest){
+                second =largest;
+                largest =arr[i];
             }
-            else{
-                maxi =arr[i];
-                return maxi;
+            else if(arr[i]<largest && arr[i]>second){
+                second=arr[i];
             }
         }
-        return -1;
+        return second;
     }
 };
 ```
