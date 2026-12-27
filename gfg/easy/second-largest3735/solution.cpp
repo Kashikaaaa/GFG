@@ -2,18 +2,17 @@ class Solution {
   public:
     int getSecondLargest(vector<int> &arr) {
         // code here
-        int n = arr.size();
-        sort(arr.begin(),arr.end());
-        int maxi =arr[n-1];
-        for(int i =n-1;i>=0;i--){
-            if(arr[i]==maxi){
-                continue;
+        int largest =-1;
+        int second=-1;
+        for(int i =0;i<arr.size();i++){
+            if(arr[i]>largest){
+                second =largest;
+                largest =arr[i];
             }
-            else{
-                maxi =arr[i];
-                return maxi;
+            else if(arr[i]<largest && arr[i]>second){
+                second=arr[i];
             }
         }
-        return -1;
+        return second;
     }
 };
